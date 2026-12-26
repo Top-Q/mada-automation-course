@@ -1,0 +1,4 @@
+# Allure 3 report settings. Read by the allure CLI (npm install -g allure).
+name: Mada automation
+output: ./allure-report
+historyPath: ./allure-history.jsonl

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+test-results/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Allure: raw results, the generated report and its history are local
+allure-results/
+allure-report/
+allure-history.jsonl
+node_modules/
