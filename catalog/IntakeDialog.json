@@ -1,0 +1,66 @@
+{
+  "className": "IntakeDialog",
+  "module": "pages.intake_dialog",
+  "file": "pages/intake_dialog.py",
+  "description": "The 'Emergency Intake Form' dialog, opened by New Call. Fill the fields, then call `intake_call` to submit.",
+  "aliases": [
+    "intake form",
+    "new call form",
+    "emergency form",
+    "report emergency"
+  ],
+  "methods": [
+    {
+      "name": "title",
+      "signature": "title(title: str)",
+      "returns": "None",
+      "description": "Fill the Emergency Title. Mada requires it, and the call is found in the queue by it.",
+      "aliases": [
+        "emergency title",
+        "call title",
+        "name of the incident"
+      ],
+      "prerequisite": "the intake form is open",
+      "observable": "the title in the Emergency Title field"
+    },
+    {
+      "name": "priority",
+      "signature": "priority(priority: Priority)",
+      "returns": "None",
+      "description": "Select the Triage Priority: LOW, MEDIUM, HIGH or CRITICAL. A new page starts with HIGH.",
+      "aliases": [
+        "triage priority",
+        "severity",
+        "urgency"
+      ],
+      "prerequisite": "the intake form is open",
+      "observable": "the priority in the Triage Priority field"
+    },
+    {
+      "name": "notes",
+      "signature": "notes(notes: str)",
+      "returns": "None",
+      "description": "Fill the Dispatcher Intake Notes. They are optional.",
+      "aliases": [
+        "intake notes",
+        "call description",
+        "incident details"
+      ],
+      "prerequisite": "the intake form is open",
+      "observable": "the text in the Dispatcher Intake Notes field"
+    },
+    {
+      "name": "intake_call",
+      "signature": "intake_call()",
+      "returns": "CommandCenterPage",
+      "description": "Click Intake Call, to submit the form and report the call.",
+      "aliases": [
+        "submit the call",
+        "save the new call",
+        "report the emergency"
+      ],
+      "prerequisite": "the intake form is open and has a title",
+      "observable": "the dialog closes, and the call is in the queue, status REPORTED"
+    }
+  ]
+}

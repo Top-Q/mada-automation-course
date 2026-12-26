@@ -1,0 +1,27 @@
+{
+  "className": "FleetPage",
+  "module": "pages.fleet_page",
+  "file": "pages/fleet_page.py",
+  "description": "The Fleet Status Grid: a table with one row per ambulance.",
+  "aliases": [
+    "fleet grid",
+    "fleet table",
+    "ambulance list",
+    "active fleet"
+  ],
+  "methods": [
+    {
+      "name": "ambulance",
+      "signature": "ambulance(code: str)",
+      "returns": "FleetRow",
+      "description": "Find the row of the ambulance with this code. It only locates the row and clicks nothing.",
+      "aliases": [
+        "find ambulance",
+        "ambulance row",
+        "vehicle in the fleet"
+      ],
+      "prerequisite": "the Fleet Status Grid is open",
+      "observable": "nothing changes in Mada; the returned row has the ambulance's status"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "className": "MadaApi",
+  "module": "drivers.api.mada_api",
+  "file": "drivers/api/mada_api.py",
+  "description": "Mada's REST API, one method per call. Use it to set up and check state without the UI. A test gets it from the `mada` fixture.",
+  "aliases": [
+    "API driver",
+    "REST API",
+    "backend",
+    "test setup"
+  ],
+  "methods": [
+    {
+      "name": "reset",
+      "signature": "reset()",
+      "returns": "APIResponse",
+      "description": "Reset Mada's database to its seed data and clear injected faults. The simulator is not reset. The `clean_mada` fixture already calls this before every test.",
+      "aliases": [
+        "clean Mada",
+        "reset the database",
+        "seed data",
+        "clean start"
+      ],
+      "prerequisite": "Mada is running",
+      "observable": "200; one REPORTED incident and five ambulances, all AVAILABLE except AMB-103, which is in MAINTENANCE"
+    },
+    {
+      "name": "create_incident",
+      "signature": "create_incident(incident: dict[str, Any])",
+      "returns": "APIResponse",
+      "description": "Create an incident. Mada requires title, priority, lat and lng.",
+      "aliases": [
+        "report emergency",
+        "new call",
+        "intake call",
+        "open an incident"
+      ],
+      "prerequisite": "Mada is running",
+      "observable": "201 and the new incident, status REPORTED, with no ambulance; 400 and an error when a required field is missing, and no incident is created"
+    },
+    {
+      "name": "list_incidents",
+      "signature": "list_incidents()",
+      "returns": "APIResponse",
+      "description": "List all incidents, newest first, including the resolved ones.",
+      "aliases": [
+        "all calls",
+        "incident queue",
+        "incident history"
+      ],
+      "prerequisite": "Mada is running",
+      "observable": "200 and a list of incidents; nothing changes in Mada"
+    },
+    {
+      "name": "get_incident",
+      "signature": "get_incident(incident_id: int)",
+      "returns": "dict[str, Any]",
+      "description": "Get one incident by its id. It is taken from the list: Mada has no endpoint for a single one.",
+      "aliases": [
+        "incident status",
+        "call details",
+        "check a call"
+      ],
+      "prerequisite": "the incident exists, resolved or not",
+      "observable": "the incident, with its status and ambulanceCode; nothing changes in Mada"
+    },
+    {
+      "name": "resolve",
+      "signature": "resolve(incident_id: int)",
+      "returns": "APIResponse",
+      "description": "Resolve an incident. Mada frees its ambulance and opens a report job.",
+      "aliases": [
+        "resolve call",
+        "close incident",
+        "finish the emergency",
+        "release the ambulance"
+      ],
+      "prerequisite": "the incident is not resolved yet, and its ambulance is ON_SCENE",
+      "observable": "200, the incident RESOLVED with a resolvedAt time, its ambulance AVAILABLE, and a jobId; 400 and an error when the incident is already resolved"
+    },
+    {
+      "name": "list_ambulances",
+      "signature": "list_ambulances()",
+      "returns": "APIResponse",
+      "description": "List all ambulances, by code.",
+      "aliases": [
+        "the fleet",
+        "all ambulances",
+        "available ambulances"
+      ],
+      "prerequisite": "Mada is running",
+      "observable": "200 and a list of ambulances; nothing changes in Mada"
+    },
+    {
+      "name": "get_ambulance",
+      "signature": "get_ambulance(code: str)",
+      "returns": "dict[str, Any]",
+      "description": "Get one ambulance by its code. It is taken from the list: Mada has no endpoint for a single one.",
+      "aliases": [
+        "ambulance status",
+        "ambulance position",
+        "check an ambulance"
+      ],
+      "prerequisite": "the ambulance exists, for example AMB-101",
+      "observable": "the ambulance, with its status, lat and lng; nothing changes in Mada"
+    },
+    {
+      "name": "dispatch",
+      "signature": "dispatch(ambulance_code: str, incident_id: int)",
+      "returns": "APIResponse",
+      "description": "Dispatch an ambulance to an incident. The simulator then drives it there.",
+      "aliases": [
+        "send ambulance",
+        "assign responder",
+        "dispatch call"
+      ],
+      "prerequisite": "the incident is REPORTED and the ambulance is AVAILABLE",
+      "observable": "200, both are DISPATCHED, and the incident's ambulanceCode is this ambulance; 400 and an error when the ambulance is in MAINTENANCE, and nothing changes"
+    },
+    {
+      "name": "wait_for_ambulance_status",
+      "signature": "wait_for_ambulance_status(code: str, status: str, timeout: float = 15.0)",
+      "returns": "dict[str, Any]",
+      "description": "Wait until the ambulance has this status, and return the ambulance. It raises an AssertionError when the timeout, in seconds, passes first.",
+      "aliases": [
+        "ambulance arrived",
+        "ambulance on scene",
+        "wait for arrival"
+      ],
+      "prerequisite": "something is about to change the status, for example a dispatch before ON_SCENE",
+      "observable": "the returned ambulance has this status"
+    },
+    {
+      "name": "wait_for_position_update",
+      "signature": "wait_for_position_update(code: str, timeout: float = 5.0)",
+      "returns": "dict[str, Any]",
+      "description": "Wait for the simulator's next update of the ambulance, and return the ambulance with its real position.",
+      "aliases": [
+        "real ambulance position",
+        "current location",
+        "GPS update"
+      ],
+      "prerequisite": "the simulator is running",
+      "observable": "the returned ambulance has a new updatedAt time"
+    },
+    {
+      "name": "wait_for_fleet_update",
+      "signature": "wait_for_fleet_update(timeout: float = 5.0)",
+      "returns": "list[dict[str, Any]]",
+      "description": "Wait for the simulator's next update of every ambulance, and return the fleet with the real positions.",
+      "aliases": [
+        "real fleet positions",
+        "where all the ambulances are",
+        "GPS update of the fleet"
+      ],
+      "prerequisite": "the simulator is running",
+      "observable": "every returned ambulance has a new updatedAt time"
+    }
+  ]
+}

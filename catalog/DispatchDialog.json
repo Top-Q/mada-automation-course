@@ -1,0 +1,27 @@
+{
+  "className": "DispatchDialog",
+  "module": "pages.dispatch_dialog",
+  "file": "pages/dispatch_dialog.py",
+  "description": "The 'Select Response Asset' dialog, opened by the Dispatch button of a call.",
+  "aliases": [
+    "dispatch dialog",
+    "select ambulance",
+    "choose responder",
+    "response asset"
+  ],
+  "methods": [
+    {
+      "name": "authorize_dispatch",
+      "signature": "authorize_dispatch()",
+      "returns": "CommandCenterPage",
+      "description": "Click Authorize Dispatch, to send the ambulance that Mada suggested.",
+      "aliases": [
+        "confirm dispatch",
+        "authorize dispatch",
+        "send the suggested ambulance"
+      ],
+      "prerequisite": "the dialog is open and suggests an ambulance, so at least one is AVAILABLE",
+      "observable": "the dialog closes, and the card of the call shows DISPATCHED and the ambulance's code"
+    }
+  ]
+}

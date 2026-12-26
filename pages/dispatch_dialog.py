@@ -9,7 +9,10 @@ if TYPE_CHECKING:
 
 
 class DispatchDialog:
-    """The 'Select Response Asset' dialog opened by an incident's Dispatch button."""
+    """
+    Description: The 'Select Response Asset' dialog, opened by the Dispatch button of a call.
+    Aliases: dispatch dialog, select ambulance, choose responder, response asset
+    """
 
     def __init__(self, page: Page) -> None:
         self._page: Page = page
@@ -21,7 +24,12 @@ class DispatchDialog:
         )
 
     def authorize_dispatch(self) -> CommandCenterPage:
-        """Click Authorize Dispatch with the suggested ambulance. The dialog closes and the command center is back."""
+        """
+        Description: Click Authorize Dispatch, to send the ambulance that Mada suggested.
+        Aliases: confirm dispatch, authorize dispatch, send the suggested ambulance
+        Prerequisite: the dialog is open and suggests an ambulance, so at least one is AVAILABLE
+        Observable: the dialog closes, and the card of the call shows DISPATCHED and the ambulance's code
+        """
         from pages.command_center_page import CommandCenterPage
 
         self._authorize_dispatch.click()

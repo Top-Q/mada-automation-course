@@ -1,0 +1,54 @@
+{
+  "className": "IncidentCard",
+  "module": "pages.incident_card",
+  "file": "pages/incident_card.py",
+  "description": "One incident in the queue, found by its title (its test id contains the incident id). It has two public locators to check: `card`, the whole card, which is hidden once the call is resolved, and `status`, the exact status: REPORTED or DISPATCHED.",
+  "aliases": [
+    "call card",
+    "incident card",
+    "call in the queue",
+    "emergency"
+  ],
+  "methods": [
+    {
+      "name": "ambulance",
+      "signature": "ambulance()",
+      "returns": "str",
+      "description": "Read the code of the ambulance assigned to the call, for example AMB-101.",
+      "aliases": [
+        "assigned ambulance",
+        "which ambulance",
+        "assigned responder"
+      ],
+      "prerequisite": "the call is in the queue, status DISPATCHED",
+      "observable": "nothing changes in Mada; the code is returned as text"
+    },
+    {
+      "name": "dispatch",
+      "signature": "dispatch()",
+      "returns": "DispatchDialog",
+      "description": "Click Dispatch, to choose an ambulance for the call. The ambulance is sent only when the dialog is confirmed.",
+      "aliases": [
+        "dispatch call",
+        "send ambulance",
+        "assign responder"
+      ],
+      "prerequisite": "the call is in the queue, status REPORTED",
+      "observable": "the Select Response Asset dialog, with the first available ambulance selected"
+    },
+    {
+      "name": "resolve",
+      "signature": "resolve()",
+      "returns": "None",
+      "description": "Click Resolve, to close the call.",
+      "aliases": [
+        "resolve call",
+        "close incident",
+        "finish the emergency",
+        "release the ambulance"
+      ],
+      "prerequisite": "the call is in the queue, status DISPATCHED",
+      "observable": "the call leaves the queue, so `card` is hidden"
+    }
+  ]
+}

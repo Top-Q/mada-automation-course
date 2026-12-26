@@ -1,0 +1,70 @@
+{
+  "className": "CommandCenterPage",
+  "module": "pages.command_center_page",
+  "file": "pages/command_center_page.py",
+  "description": "Mada's main page: the New Call button, the incident queue and the sidebar menu. A UI test starts with `CommandCenterPage(page).open()`.",
+  "aliases": [
+    "command center",
+    "dashboard",
+    "main page",
+    "home page",
+    "operations console"
+  ],
+  "methods": [
+    {
+      "name": "open",
+      "signature": "open()",
+      "returns": "CommandCenterPage",
+      "description": "Open the command center in the browser.",
+      "aliases": [
+        "open Mada",
+        "go to the dashboard",
+        "open the main page"
+      ],
+      "prerequisite": "Mada is running",
+      "observable": "the incident queue, with a card for every call that is not resolved"
+    },
+    {
+      "name": "new_call",
+      "signature": "new_call()",
+      "returns": "IntakeDialog",
+      "description": "Click New Call, to report a new emergency.",
+      "aliases": [
+        "new call",
+        "report emergency",
+        "open the intake form",
+        "create incident"
+      ],
+      "prerequisite": "the command center is open",
+      "observable": "the Emergency Intake Form dialog"
+    },
+    {
+      "name": "incident",
+      "signature": "incident(title: str)",
+      "returns": "IncidentCard",
+      "description": "Find the card of the call with this title in the queue. It only locates the card and clicks nothing.",
+      "aliases": [
+        "find call",
+        "incident in the queue",
+        "call card",
+        "emergency card"
+      ],
+      "prerequisite": "the command center is open, and the title is unique in the queue",
+      "observable": "nothing changes in Mada; the returned card has the locators and actions of the call"
+    },
+    {
+      "name": "fleet_status_grid",
+      "signature": "fleet_status_grid()",
+      "returns": "FleetPage",
+      "description": "Click Fleet Status Grid in the sidebar menu.",
+      "aliases": [
+        "open the fleet grid",
+        "fleet table",
+        "ambulance list",
+        "fleet status"
+      ],
+      "prerequisite": "the command center is open",
+      "observable": "the fleet table, with one row per ambulance, replaces the incident queue"
+    }
+  ]
+}

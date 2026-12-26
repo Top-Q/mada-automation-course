@@ -8,11 +8,13 @@ from pages.dispatch_dialog import DispatchDialog
 
 
 class IncidentCard:
-    """One incident in the queue, found by its title (its test id contains the incident id).
+    """
+    Description: One incident in the queue, found by its title (its test id contains the incident id).
+        It has two public locators to check: `card`, the whole card, which is hidden once the call
+        is resolved, and `status`, the exact status: REPORTED or DISPATCHED.
+    Aliases: call card, incident card, call in the queue, emergency
 
-    `card` is public so a test can expect it to show a status, or to disappear after Resolve.
-    `status` is public so a test can expect the exact status. It matches any known status, so a
-    wrong one fails with the actual text.
+    `status` matches any known status, so a wrong one fails with the actual text.
     """
 
     def __init__(self, page: Page, title: str) -> None:
@@ -34,13 +36,30 @@ class IncidentCard:
         )
 
     def ambulance(self) -> str:
-        """The code of the ambulance assigned to the incident. The card shows it after a dispatch."""
+        """
+        Description: Read the code of the ambulance assigned to the call, for example AMB-101.
+        Aliases: assigned ambulance, which ambulance, assigned responder
+        Prerequisite: the call is in the queue, status DISPATCHED
+        Observable: nothing changes in Mada; the code is returned as text
+        """
         return self._ambulance.inner_text().strip()
 
     def dispatch(self) -> DispatchDialog:
-        """Click Dispatch. Opens the dispatch dialog."""
+        """
+        Description: Click Dispatch, to choose an ambulance for the call. The ambulance is sent only when
+            the dialog is confirmed.
+        Aliases: dispatch call, send ambulance, assign responder
+        Prerequisite: the call is in the queue, status REPORTED
+        Observable: the Select Response Asset dialog, with the first available ambulance selected
+        """
         self._dispatch.click()
         return DispatchDialog(self._page)
 
     def resolve(self) -> None:
+        """
+        Description: Click Resolve, to close the call.
+        Aliases: resolve call, close incident, finish the emergency, release the ambulance
+        Prerequisite: the call is in the queue, status DISPATCHED
+        Observable: the call leaves the queue, so `card` is hidden
+        """
         self._resolve.click()

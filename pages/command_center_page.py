@@ -8,7 +8,11 @@ from pages.intake_dialog import IntakeDialog
 
 
 class CommandCenterPage:
-    """Mada's main page: the New Call button, the incident queue and the sidebar menu."""
+    """
+    Description: Mada's main page: the New Call button, the incident queue and the sidebar menu. A UI
+        test starts with `CommandCenterPage(page).open()`.
+    Aliases: command center, dashboard, main page, home page, operations console
+    """
 
     URL: str = "http://localhost:3000/"
 
@@ -22,19 +26,41 @@ class CommandCenterPage:
         )
 
     def open(self) -> CommandCenterPage:
+        """
+        Description: Open the command center in the browser.
+        Aliases: open Mada, go to the dashboard, open the main page
+        Prerequisite: Mada is running
+        Observable: the incident queue, with a card for every call that is not resolved
+        """
         self._page.goto(self.URL)
         return self
 
     def new_call(self) -> IntakeDialog:
-        """Click New Call. Opens the intake dialog."""
+        """
+        Description: Click New Call, to report a new emergency.
+        Aliases: new call, report emergency, open the intake form, create incident
+        Prerequisite: the command center is open
+        Observable: the Emergency Intake Form dialog
+        """
         self._new_call.click()
         return IntakeDialog(self._page)
 
     def incident(self, title: str) -> IncidentCard:
-        """The card of the incident with this title in the queue."""
+        """
+        Description: Find the card of the call with this title in the queue. It only locates the card and
+            clicks nothing.
+        Aliases: find call, incident in the queue, call card, emergency card
+        Prerequisite: the command center is open, and the title is unique in the queue
+        Observable: nothing changes in Mada; the returned card has the locators and actions of the call
+        """
         return IncidentCard(self._page, title)
 
     def fleet_status_grid(self) -> FleetPage:
-        """Click Fleet Status Grid in the menu. The fleet grid replaces the queue."""
+        """
+        Description: Click Fleet Status Grid in the sidebar menu.
+        Aliases: open the fleet grid, fleet table, ambulance list, fleet status
+        Prerequisite: the command center is open
+        Observable: the fleet table, with one row per ambulance, replaces the incident queue
+        """
         self._fleet_status_grid.click()
         return FleetPage(self._page)
