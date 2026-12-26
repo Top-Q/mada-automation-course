@@ -1,6 +1,8 @@
 from pages.command_center_page import CommandCenterPage
 from pages.dispatch_dialog import DispatchDialog
+from pages.fleet_page import FleetPage
+from pages.fleet_row import FleetRow
 from pages.incident_card import IncidentCard
 from pages.intake_dialog import IntakeDialog
 
-__all__ = ["CommandCenterPage", "DispatchDialog", "IncidentCard", "IntakeDialog"]
+__all__ = ["CommandCenterPage", "DispatchDialog", "FleetPage", "FleetRow", "IncidentCard", "IntakeDialog"]

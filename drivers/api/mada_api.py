@@ -87,11 +87,28 @@ class MadaApi:
                 timeout=timeout,
             )
 
+    def wait_for_fleet_update(self, timeout: float = 5.0) -> list[dict[str, Any]]:
+        """Wait for the simulator's next update of every ambulance, and return the fleet.
+
+        The same as `wait_for_position_update`, for a test that needs all the real positions.
+        """
+        with allure.step("Wait for a position update of the whole fleet"):
+            before: dict[str, str] = {item["code"]: item["updatedAt"] for item in self._list("/api/ambulances")}
+            return wait_until(
+                lambda: self._list("/api/ambulances"),
+                lambda fleet: all(item["updatedAt"] != before[item["code"]] for item in fleet),
+                what="a position update of every ambulance",
+                timeout=timeout,
+            )
+
     def _find(self, path: str, key: str, value: str | int) -> dict[str, Any]:
-        response: APIResponse = self._request.get(path)
-        assert response.ok, f"GET {path} returned {response.status}: {response.text()}"
-        items: list[dict[str, Any]] = response.json()
-        for item in items:
+        for item in self._list(path):
             if item[key] == value:
                 return item
         raise AssertionError(f"GET {path} has no item with {key} {value}")
+
+    def _list(self, path: str) -> list[dict[str, Any]]:
+        response: APIResponse = self._request.get(path)
+        assert response.ok, f"GET {path} returned {response.status}: {response.text()}"
+        items: list[dict[str, Any]] = response.json()
+        return items

@@ -30,6 +30,12 @@ Mada SHALL dispatch an `AVAILABLE` ambulance to a `REPORTED` incident, mark both
 - **THEN** the response is `200` with ambulance status `DISPATCHED`, incident status `DISPATCHED` and incident `ambulanceCode` `AMB-101`
 - **AND** the incident list shows that incident as `DISPATCHED` with `ambulanceCode` `AMB-101`
 
+#### Scenario: Reported incident is dispatched in the dashboard
+- **GIVEN** a `REPORTED` incident with priority `MEDIUM`, and at least one available ambulance
+- **WHEN** a dispatcher dispatches the suggested ambulance to the incident in the dashboard
+- **THEN** the incident's card shows `DISPATCHED` and the code of the ambulance assigned to it
+- **AND** until that ambulance arrives, its row in the Fleet Status Grid shows `DISPATCHED`
+
 ### Requirement: An ambulance in maintenance is not dispatched
 Mada SHALL refuse to dispatch an ambulance in `MAINTENANCE`, and SHALL leave the ambulance and the incident unchanged.
 
