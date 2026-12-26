@@ -1,6 +1,15 @@
 schema: spec-driven
 skillsScope: project
 
+context: |
+  Test results are used by QA and release managers.
+  Only failures of smoke-marked tests block a release; api, ui and map failures are reported but do not block.
+  A smoke test hit by a known, accepted Mada bug may be marked xfail(strict=True) with a bug reference; it does not block.
+  Out of scope: changing Mada itself (..\mada is read-only).
+  Out of scope: performance, load, security and penetration testing.
+  Out of scope for now: browsers other than Chromium.
+  Out of scope for now: checking the DB or message queue directly; go through the API and QA hooks.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
@@ -31,3 +40,15 @@ skillsScope: project
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+
+rules:
+  proposal:
+    - Keep proposals under 400 words and state what is out of scope
+  specs:
+    - At most 5 requirements per change
+    - Never assert exact values that Mada randomizes
+    - Name a capability after the Mada behavior it checks (incident-lifecycle, fleet, reports, live-map), never after a test layer (api, ui, map) or a release tier (smoke, gate)
+    - The suite's own behavior (isolation, reporting) goes in capabilities named suite-<topic>
+    - One requirement covers every layer; the scenario says the layer ("through the API", "in the dashboard")
+  tasks:
+    - Every task ends with a command that verifies it
