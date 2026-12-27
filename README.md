@@ -12,7 +12,7 @@ to an agent pipeline that generates tests.
 | 4 | Dispatch end to end in the UI, set up through the API |
 | 5 | The action catalog in `catalog/`, from docstrings (`tools/build_catalog.py`) |
 | 6 | A knowledge vault with approved test cases |
-| 7 | A pipeline of agents: approved test case in, passing test out |
+| 7 | Two agents and a skill: one agent writes a test from an approved test case, the other judges it |
 
 Fell behind? Each lab has a ready starting branch: `git switch -c labN origin/labN-start`.
 
@@ -63,6 +63,8 @@ npm install -g allure                       # the Allure 3 report (no Java neede
 | `vault/` | What Mada should do: the PRD and the notes made from it. Open this folder in Obsidian. |
 | `.github/skills/knowledge-vault/` | How an agent writes the notes and drafts test cases |
 | `tools/check_vault.py` | Checks the links and the approvals in the vault |
+| `.github/skills/automate-test-case/` | Turns an approved test case into a test: runs the writer, then the reviewer |
+| `.github/agents/test-writer.agent.md` | Writes the test from the catalog. You write `test-reviewer` in Lab 7. |
 
 Copilot reads the skills in `.github/skills/` in Agent mode. After pulling new skills, restart
 VS Code once.

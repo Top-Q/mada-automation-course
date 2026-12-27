@@ -2,7 +2,7 @@
   "className": "DispatchDialog",
   "module": "pages.dispatch_dialog",
   "file": "pages/dispatch_dialog.py",
-  "description": "The 'Select Response Asset' dialog, opened by the Dispatch button of a call.",
+  "description": "The 'Select Response Asset' dialog, opened by the Dispatch button of a call. It has one public locator to check: `dialog`, the whole dialog, which is hidden once it closes.",
   "aliases": [
     "dispatch dialog",
     "select ambulance",
@@ -11,16 +11,55 @@
   ],
   "methods": [
     {
+      "name": "listed_ambulances",
+      "signature": "listed_ambulances()",
+      "returns": "list[str]",
+      "description": "Read the codes of all the ambulances in the list, for example AMB-101.",
+      "aliases": [
+        "ambulances in the list",
+        "available ambulances",
+        "which ambulances can be sent"
+      ],
+      "prerequisite": "the dialog is open",
+      "observable": "nothing changes in Mada; the codes are returned, or an empty list when none is available"
+    },
+    {
+      "name": "selected_ambulance",
+      "signature": "selected_ambulance()",
+      "returns": "str",
+      "description": "Read the code of the ambulance that is selected now. Right after the dialog opens, it is the one that Mada suggests.",
+      "aliases": [
+        "suggested ambulance",
+        "default ambulance",
+        "which ambulance is suggested"
+      ],
+      "prerequisite": "the dialog is open",
+      "observable": "nothing changes in Mada; the code is returned, or an empty text when none is selected"
+    },
+    {
+      "name": "ambulance",
+      "signature": "ambulance(code: str)",
+      "returns": "None",
+      "description": "Choose the ambulance with this code from the list. It is sent only when the dialog is confirmed.",
+      "aliases": [
+        "choose another ambulance",
+        "select ambulance",
+        "change the suggested ambulance"
+      ],
+      "prerequisite": "the dialog is open, and the ambulance is in the list",
+      "observable": "the ambulance is selected in the Available Emergency Units field"
+    },
+    {
       "name": "authorize_dispatch",
       "signature": "authorize_dispatch()",
       "returns": "CommandCenterPage",
-      "description": "Click Authorize Dispatch, to send the ambulance that Mada suggested.",
+      "description": "Click Authorize Dispatch, to send the selected ambulance: the one that Mada suggested, unless another was chosen.",
       "aliases": [
         "confirm dispatch",
         "authorize dispatch",
-        "send the suggested ambulance"
+        "send the ambulance"
       ],
-      "prerequisite": "the dialog is open and suggests an ambulance, so at least one is AVAILABLE",
+      "prerequisite": "the dialog is open and an ambulance is selected, so at least one is AVAILABLE",
       "observable": "the dialog closes, and the card of the call shows DISPATCHED and the ambulance's code"
     }
   ]

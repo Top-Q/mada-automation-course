@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:25:00Z",
+  "generatedAt": "2026-12-27T16:39:04Z",
   "howToUse": "Pick a class by its description or aliases, then open its file.",
   "classes": [
     {
@@ -18,7 +18,7 @@
     {
       "className": "DispatchDialog",
       "module": "pages.dispatch_dialog",
-      "description": "The 'Select Response Asset' dialog, opened by the Dispatch button of a call.",
+      "description": "The 'Select Response Asset' dialog, opened by the Dispatch button of a call. It has one public locator to check: `dialog`, the whole dialog, which is hidden once it closes.",
       "aliases": [
         "dispatch dialog",
         "select ambulance",

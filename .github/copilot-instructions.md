@@ -16,6 +16,8 @@ Allure, managed with uv.
 
 - `pages/`: page objects, one class per page, dialog or repeated part
 - `tests/ui/`: browser tests, marked `ui`
+- `catalog/`: every action the page objects and the API driver offer, built by
+  `tools/build_catalog.py`. Never edit it by hand.
 - `.github/skills/`: how the team does specific tasks (page objects, OpenSpec, playwright-cli)
 - `openspec/`: the specs, and the changes to them
 - `vault/`: what Mada should do, as linked notes from the PRD, and the manual test cases. Write there
