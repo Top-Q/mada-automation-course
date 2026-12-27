@@ -9,3 +9,5 @@ allure-results/
 allure-report/
 allure-history.jsonl
 node_modules/
+# Obsidian: which files are open on this computer
+vault/.obsidian/workspace*.json

@@ -1,0 +1,86 @@
+{
+  "collapse-filter": true,
+  "search": "-path:sources",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:notes/call-and-dispatch",
+      "color": {
+        "a": 1,
+        "rgb": 6004223
+      }
+    },
+    {
+      "query": "path:notes/live-map-and-fleet",
+      "color": {
+        "a": 1,
+        "rgb": 3133608
+      }
+    },
+    {
+      "query": "path:notes/log-and-sandbox",
+      "color": {
+        "a": 1,
+        "rgb": 10135224
+      }
+    },
+    {
+      "query": "path:notes/shifts-and-crews",
+      "color": {
+        "a": 1,
+        "rgb": 16765286
+      }
+    },
+    {
+      "query": "path:notes/vehicle-maintenance",
+      "color": {
+        "a": 1,
+        "rgb": 16747325
+      }
+    },
+    {
+      "query": "path:notes/hospitals",
+      "color": {
+        "a": 1,
+        "rgb": 16744368
+      }
+    },
+    {
+      "query": "path:notes/medical-supplies",
+      "color": {
+        "a": 1,
+        "rgb": 12160255
+      }
+    },
+    {
+      "query": "path:notes/alerts-and-escalation",
+      "color": {
+        "a": 1,
+        "rgb": 16735581
+      }
+    },
+    {
+      "query": "path:test-cases",
+      "color": {
+        "a": 1,
+        "rgb": 9164288
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 120,
+  "scale": 0.27,
+  "close": true
+}

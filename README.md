@@ -60,6 +60,9 @@ npm install -g allure                       # the Allure 3 report (no Java neede
 | `pytest.ini` | Headed runs, a video and a trace per test, Allure results |
 | `allurerc.yaml` | Allure report settings |
 | `tools/build_catalog.py` | Builds the action catalog in Lab 5 |
+| `vault/` | What Mada should do: the PRD and the notes made from it. Open this folder in Obsidian. |
+| `.github/skills/knowledge-vault/` | How an agent writes the notes and drafts test cases |
+| `tools/check_vault.py` | Checks the links and the approvals in the vault |
 
 Copilot reads the skills in `.github/skills/` in Agent mode. After pulling new skills, restart
 VS Code once.

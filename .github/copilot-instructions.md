@@ -18,6 +18,8 @@ Allure, managed with uv.
 - `tests/ui/`: browser tests, marked `ui`
 - `.github/skills/`: how the team does specific tasks (page objects, OpenSpec, playwright-cli)
 - `openspec/`: the specs, and the changes to them
+- `vault/`: what Mada should do, as linked notes from the PRD, and the manual test cases. Write there
+  only as the knowledge-vault skill describes.
 - `pytest.ini`: browser options, markers (`--strict-markers` is on), Allure results
 
 ## Commands
@@ -37,6 +39,8 @@ allure open                              # open it
 - UI tests go through the page objects in pages/, as the page-objects skill describes.
 - One allure.step per call to Mada in the drivers, named for what it does.
 - Wait for a state, never for a fixed time. Polling goes through one wait_until helper with a deadline.
-- Statuses, endpoints and fields come from ..\mada, never from guesses.
+- In code, statuses, endpoints and fields come from ..\mada, never from guesses. In vault/, they
+  come only from the PRD.
+- Only a person approves a test case in vault/test-cases/.
 - Runs are serial: reset and fault injection change shared state.
 - Run everything through uv: uv run pytest, uv add for a new package.
