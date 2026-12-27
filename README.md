@@ -41,7 +41,7 @@ uv sync                              # creates .venv from pyproject.toml and uv.
 uv run playwright install chromium   # downloads the browser
 ```
 
-Three command-line tools, with Node.js 20 or newer:
+Three command-line tools, with Node.js 22.20 or newer:
 
 ```powershell
 npm install -g @playwright/cli@latest       # playwright-cli, for agents in the browser
