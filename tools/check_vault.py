@@ -2,6 +2,7 @@
 
 It checks every note in vault/notes/ and every test case in vault/test-cases/:
 
+- vault/notes/ has notes, so a renamed or moved folder is reported
 - the file name is the ID, and the ID fits the type of the note
 - a note names its source, and that heading exists in the PRD
 - every [[link]] leads to a note that exists, and every note is linked to another one
@@ -168,6 +169,8 @@ def main() -> int:
         for path in (VAULT / "sources").glob("*.md")
     }
     problems += check_links(notes, headings)
+    if all(note.type == "test-case" for note in notes.values()):
+        problems.append("vault/notes/ has no notes. Was the folder renamed or moved?")
 
     cases: list[Note] = [note for note in notes.values() if note.type == "test-case"]
     drafts: list[str] = [note.name for note in cases
