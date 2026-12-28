@@ -1,0 +1,2 @@
+# Obsidian and the agents save the vault notes with LF line endings
+vault/**/*.md text eol=lf
