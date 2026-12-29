@@ -1,0 +1,41 @@
+{
+  "className": "LiveMap",
+  "module": "pages.live_map",
+  "file": "pages/live_map.py",
+  "description": "The live map of the command center, with a marker for every ambulance and every open call.",
+  "aliases": [
+    "map",
+    "live dispatch map",
+    "ambulances on the map",
+    "follow an ambulance"
+  ],
+  "methods": [
+    {
+      "name": "ambulance",
+      "signature": "ambulance(code: str)",
+      "returns": "MapMarker",
+      "description": "Find the marker of the ambulance with this code. It only locates the marker and clicks nothing.",
+      "aliases": [
+        "ambulance on the map",
+        "ambulance marker",
+        "follow the ambulance"
+      ],
+      "prerequisite": "the map is visible",
+      "observable": "nothing changes in Mada; the returned marker has the ambulance's status and position"
+    },
+    {
+      "name": "call",
+      "signature": "call(title: str)",
+      "returns": "MapMarker",
+      "description": "Find the marker of the open call with this title. It only locates the marker and clicks nothing.",
+      "aliases": [
+        "call on the map",
+        "incident marker",
+        "incident alert",
+        "where is the call"
+      ],
+      "prerequisite": "the map is visible, and the title is unique among the open calls",
+      "observable": "nothing changes in Mada; the returned marker has the position of the call"
+    }
+  ]
+}

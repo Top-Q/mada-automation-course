@@ -1,0 +1,27 @@
+{
+  "className": "MapMarker",
+  "module": "pages.map_marker",
+  "file": "pages/map_marker.py",
+  "description": "One marker on the live map: an ambulance or an open call. It has one public locator to check: `marker`. The accessible name of an ambulance's marker holds its status, for example `Ambulance AMB-101 status DISPATCHED`.",
+  "aliases": [
+    "marker",
+    "ambulance on the map",
+    "call on the map",
+    "position on the map"
+  ],
+  "methods": [
+    {
+      "name": "position",
+      "signature": "position()",
+      "returns": "tuple[float, float] | None",
+      "description": "Read where the center of the marker is now, as x and y in pixels.",
+      "aliases": [
+        "where is the ambulance",
+        "marker position",
+        "location on the map"
+      ],
+      "prerequisite": "the marker is on the map",
+      "observable": "nothing changes in Mada; the position is returned, or None when the map is just redrawing the marker, so read it again"
+    }
+  ]
+}

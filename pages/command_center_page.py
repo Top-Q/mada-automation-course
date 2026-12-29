@@ -5,6 +5,7 @@ from playwright.sync_api import Locator, Page
 from pages.fleet_page import FleetPage
 from pages.incident_card import IncidentCard
 from pages.intake_dialog import IntakeDialog
+from pages.live_map import LiveMap
 
 
 class CommandCenterPage:
@@ -54,6 +55,15 @@ class CommandCenterPage:
         Observable: nothing changes in Mada; the returned card has the locators and actions of the call
         """
         return IncidentCard(self._page, title)
+
+    def live_map(self) -> LiveMap:
+        """
+        Description: Get the live map, which is next to the incident queue. It clicks nothing.
+        Aliases: map, live dispatch map, look at the map
+        Prerequisite: the command center is open
+        Observable: nothing changes in Mada; the returned map has the markers of ambulances and calls
+        """
+        return LiveMap(self._page)
 
     def fleet_status_grid(self) -> FleetPage:
         """

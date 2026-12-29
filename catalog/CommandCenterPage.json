@@ -53,6 +53,19 @@
       "observable": "nothing changes in Mada; the returned card has the locators and actions of the call"
     },
     {
+      "name": "live_map",
+      "signature": "live_map()",
+      "returns": "LiveMap",
+      "description": "Get the live map, which is next to the incident queue. It clicks nothing.",
+      "aliases": [
+        "map",
+        "live dispatch map",
+        "look at the map"
+      ],
+      "prerequisite": "the command center is open",
+      "observable": "nothing changes in Mada; the returned map has the markers of ambulances and calls"
+    },
+    {
       "name": "fleet_status_grid",
       "signature": "fleet_status_grid()",
       "returns": "FleetPage",

@@ -63,6 +63,8 @@ npm install -g allure                       # the Allure 3 report (no Java neede
 | `vault/` | What Mada should do: the PRD and the notes made from it. Open this folder in Obsidian. |
 | `.github/skills/knowledge-vault/` | How an agent writes the notes and drafts test cases |
 | `tools/check_vault.py` | Checks the links and the approvals in the vault |
+| `.github/skills/automate-test-case/` | The orchestrator: turns an approved test case into a reviewed test |
+| `.github/agents/` | The agents that the orchestrator runs: `test-creator`, `gap-filler` and `test-reviewer` |
 
 Copilot reads the skills in `.github/skills/` in Agent mode. After pulling new skills, restart
 VS Code once.

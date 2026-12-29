@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:39:04Z",
+  "generatedAt": "2026-12-29T05:48:33Z",
   "howToUse": "Pick a class by its description or aliases, then open its file.",
   "classes": [
     {
@@ -73,6 +73,30 @@
         "report emergency"
       ],
       "file": "IntakeDialog.json"
+    },
+    {
+      "className": "LiveMap",
+      "module": "pages.live_map",
+      "description": "The live map of the command center, with a marker for every ambulance and every open call.",
+      "aliases": [
+        "map",
+        "live dispatch map",
+        "ambulances on the map",
+        "follow an ambulance"
+      ],
+      "file": "LiveMap.json"
+    },
+    {
+      "className": "MapMarker",
+      "module": "pages.map_marker",
+      "description": "One marker on the live map: an ambulance or an open call. It has one public locator to check: `marker`. The accessible name of an ambulance's marker holds its status, for example `Ambulance AMB-101 status DISPATCHED`.",
+      "aliases": [
+        "marker",
+        "ambulance on the map",
+        "call on the map",
+        "position on the map"
+      ],
+      "file": "MapMarker.json"
     },
     {
       "className": "MadaApi",
