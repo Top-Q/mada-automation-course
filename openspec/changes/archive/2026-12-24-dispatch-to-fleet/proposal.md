@@ -6,9 +6,9 @@ Dispatching an ambulance to a call is Mada's core flow. The release gate checks 
 
 ## What Changes
 
-- Add one dashboard test in `tests/ui/`. It dispatches a reported call, sees the card turn `DISPATCHED` with the code of the assigned ambulance, and sees that ambulance `DISPATCHED` in the Fleet Status Grid.
+- Add one dashboard test in `tests/ui/`. It dispatches a reported call, sees the card turn `DISPATCHED` with the code of the assigned ambulance, and sees that ambulance go from `DISPATCHED` to `ON_SCENE` in the Fleet Status Grid.
 - The test's setup goes through the API driver: Mada is reset and a MEDIUM call is created there. The dashboard is used only for the dispatch and the checks.
-- Add page objects for the fleet grid and its rows, and extend the ones for the command center and the incident card.
+- Add page objects for the fleet grid and its rows, and extend the ones for the command center, the incident card and the dispatch dialog.
 - Add one method to the API driver that waits for the simulator's next update of the whole fleet.
 
 The test is marked `ui`, not `smoke`: its failures are reported but do not block a release.
@@ -16,9 +16,9 @@ The test is marked `ui`, not `smoke`: its failures are reported but do not block
 ## Out of Scope
 
 - Creating a call in the dashboard, which `test_new_call.py` covers.
-- The ambulance's later move to `ON_SCENE`, resolving the call, and the live map.
+- Resolving the call, and the live map.
 - Refused dispatches and the case of no available ambulance.
-- Choosing a particular ambulance: the test accepts the one the dialog preselects.
+- Checking which ambulance the dialog preselects: the test chooses the one near the call.
 - Changing Mada, and changes to the release gate.
 
 ## Capabilities

@@ -11,7 +11,7 @@ The repo already has the API driver and the autouse reset (Lab 3), and page obje
 | The dispatch dialog preselects the first available ambulance in the fleet, and the fleet's order changes as updates arrive. | Never expect a fixed code. Read it from the card. |
 | The Fleet Status Grid is a table with one row per ambulance, and the rows change order. | Find the row by its code cell, never by position. |
 | The queue and the fleet reach the page in the same event. | Once the call's card is visible, the dialog has ambulances to offer. |
-| An ambulance turns `ON_SCENE` by itself when it arrives, about one second for every 0.00035 degrees. | The call must be far from every ambulance. |
+| An ambulance turns `ON_SCENE` by itself when it arrives, about one second for every 0.00035 degrees. | The ambulance must start away from the call, and the test needs a deadline for the drive. |
 | A reset does not move the simulator's ambulances. They stay where earlier tests sent them, and for up to a second Mada shows the seeded positions instead. | Read the real positions before placing the call. |
 
 ## Goals / Non-Goals
@@ -23,7 +23,7 @@ The repo already has the API driver and the autouse reset (Lab 3), and page obje
 ## Decisions
 
 1. **The setup goes through the API.** The autouse `clean_mada` fixture resets Mada, and a `reported_call` fixture in the test module creates the call with `MadaApi.create_incident`. The intake form has its own test.
-2. **The call is placed 0.02 degrees north of the northernmost ambulance.** Whichever ambulance the dialog suggests then drives for about a minute, so it cannot turn `ON_SCENE` before the grid is checked. A fixed location was rejected: an ambulance from an earlier run would be parked exactly there, and would arrive at once. Accepting `ON_SCENE` as well was rejected because it weakens the spec.
+2. **The call is placed 0.01 degrees north of an available ambulance, and the test chooses that ambulance in the dialog.** It then drives for about 30 seconds: long enough to be seen `DISPATCHED`, and short enough to wait for `ON_SCENE`. A fixed location was rejected: an ambulance from an earlier run could be parked exactly there, and would arrive at once. Taking the ambulance that the dialog suggests was rejected too: it can be far away, so the drive has no known length.
 3. **The driver gets `wait_for_fleet_update()`**, which waits until every ambulance has a new `updatedAt` and returns the fleet. It uses `wait_until`, like the driver's other waits.
 4. **The expected ambulance comes from the call's card.** The test passes that code to the grid. Reading the dialog's selection would test what was requested, not what Mada assigned.
 5. **Page objects**, following the `page-objects` skill:
@@ -32,6 +32,7 @@ The repo already has the API driver and the autouse reset (Lab 3), and page obje
    |---|---|
    | `command_center_page.py` | `fleet_status_grid()` → `FleetPage` |
    | `incident_card.py` | public `status` locator, `ambulance()` → the code on the card |
+   | `dispatch_dialog.py` | `ambulance(code)` chooses the ambulance to send |
    | `fleet_page.py` (new) | `ambulance(code)` → `FleetRow` |
    | `fleet_row.py` (new) | public `status` locator |
 

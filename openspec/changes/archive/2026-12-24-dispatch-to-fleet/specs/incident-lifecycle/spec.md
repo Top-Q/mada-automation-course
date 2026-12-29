@@ -11,7 +11,8 @@ Mada SHALL dispatch an `AVAILABLE` ambulance to a `REPORTED` incident, mark both
 - **AND** the incident list shows that incident as `DISPATCHED` with `ambulanceCode` `AMB-101`
 
 #### Scenario: Reported incident is dispatched in the dashboard
-- **GIVEN** a `REPORTED` incident with priority `MEDIUM`, and at least one available ambulance
-- **WHEN** a dispatcher dispatches the suggested ambulance to the incident in the dashboard
+- **GIVEN** a `REPORTED` incident with priority `MEDIUM`, and an available ambulance that is not already at the incident
+- **WHEN** a dispatcher dispatches that ambulance to the incident in the dashboard
 - **THEN** the incident's card shows `DISPATCHED` and the code of the ambulance assigned to it
 - **AND** until that ambulance arrives, its row in the Fleet Status Grid shows `DISPATCHED`
+- **AND** when it arrives, its row shows `ON_SCENE`
